@@ -259,11 +259,23 @@ export function StoreProvider({ children }) {
       .catch(() => {});
   };
 
-  // Poll every 30s (not 3s) — 10x less server load
+  // Refresh every 5 minutes, only while the tab is visible,
+  // and never more often than once every 2 minutes.
   useEffect(() => {
-    fetchAllData();
-    const interval = setInterval(fetchAllData, 30000);
-    const handleVisibility = () => { if (document.visibilityState === 'visible') fetchAllData(); };
+    let lastFetch = 0;
+    const refresh = () => {
+      const now = Date.now();
+      if (now - lastFetch < 120000) return;
+      lastFetch = now;
+      fetchAllData();
+    };
+    refresh();
+    const interval = setInterval(() => {
+      if (document.visibilityState === 'visible') refresh();
+    }, 300000);
+    const handleVisibility = () => {
+      if (document.visibilityState === 'visible') refresh();
+    };
     document.addEventListener('visibilitychange', handleVisibility);
     return () => {
       clearInterval(interval);
