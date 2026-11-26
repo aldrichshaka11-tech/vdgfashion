@@ -1,7 +1,7 @@
 'use client';
 import React from 'react';
 import Image from 'next/image';
-import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 import { useStore } from '../context/StoreContext';
 import { API_BASE } from '../../lib/api';
 import { 
@@ -65,7 +65,6 @@ const PinterestIcon = () => (
 
 
 export default function Footer() {
-  const router = useRouter();
   const { settings, setSelectedCategory } = useStore();
 
   const handleLinkClick = (category) => {
@@ -77,19 +76,19 @@ export default function Footer() {
   };
 
   const quickLinks = [
-    { name: 'Home', icon: User, action: () => router.push('/') },
-    { name: 'Shop Categories', icon: Grid, action: () => router.push('/categories') },
-    { name: 'My Orders', icon: Package, action: () => router.push('/orders') },
-    { name: 'About Us', icon: Users, action: () => router.push('/about') },
-    { name: 'Contact Us', icon: Headphones, action: () => router.push('/contact') },
-    { name: 'Offers', icon: Tag, action: () => router.push('/offers') },
+    { name: 'Home', icon: User, href: '/' },
+    { name: 'Shop Categories', icon: Grid, href: '/categories' },
+    { name: 'My Orders', icon: Package, href: '/orders' },
+    { name: 'About Us', icon: Users, href: '/about' },
+    { name: 'Contact Us', icon: Headphones, href: '/contact' },
+    { name: 'Offers', icon: Tag, href: '/offers' },
   ];
 
   const policies = [
-    { name: 'Privacy Policy', icon: Shield, action: () => router.push('/privacy-policy') },
-    { name: 'Terms & Conditions', icon: FileText, action: () => router.push('/terms-conditions') },
-    { name: 'Shipping Policy', icon: Truck, action: () => router.push('/shipping-policy') },
-    { name: 'Return & Refund Policy', icon: RotateCcw, action: () => router.push('/return-refund-policy') },
+    { name: 'Privacy Policy', icon: Shield, href: '/privacy-policy' },
+    { name: 'Terms & Conditions', icon: FileText, href: '/terms-conditions' },
+    { name: 'Shipping Policy', icon: Truck, href: '/shipping-policy' },
+    { name: 'Return & Refund Policy', icon: RotateCcw, href: '/return-refund-policy' },
   ];
 
   return (
@@ -196,13 +195,14 @@ export default function Footer() {
                 const LinkIcon = item.icon;
                 return (
                   <li key={item.name}>
-                    <button 
-                      onClick={item.action}
+                    <Link
+                      href={item.href}
+                      prefetch={false}
                       className="flex items-center gap-2.5 hover:text-[#e11d48] text-zinc-650 transition-colors text-left group"
                     >
                       <LinkIcon className="h-5 w-5 text-zinc-500 group-hover:text-[#e11d48] transition-colors shrink-0" />
                       {item.name}
-                    </button>
+                    </Link>
                   </li>
                 );
               })}
@@ -220,13 +220,14 @@ export default function Footer() {
                 const LinkIcon = item.icon;
                 return (
                   <li key={item.name}>
-                    <button 
-                      onClick={item.action}
+                    <Link
+                      href={item.href}
+                      prefetch={false}
                       className="flex items-center gap-2.5 hover:text-cyan-600 text-zinc-650 transition-colors text-left group"
                     >
                       <LinkIcon className="h-5 w-5 text-zinc-500 group-hover:text-cyan-600 transition-colors shrink-0" />
                       {item.name}
-                    </button>
+                    </Link>
                   </li>
                 );
               })}

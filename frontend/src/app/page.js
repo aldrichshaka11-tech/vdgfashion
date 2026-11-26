@@ -62,6 +62,14 @@ const getGoogleAvatar = (name) => {
   );
 };
 
+// Speed: start the AOS animation library only once per browser session,
+// not every time the visitor comes back to the home page.
+let aosStarted = false;
+
+// Speed: how many discounted products the "Special Offers" row shows on the home page
+// (the full list is on the /offers page).
+const OFFERS_ON_HOME = 12;
+
 export default function Home() {
   const {
     products,
@@ -112,14 +120,19 @@ export default function Home() {
     setCurrentPage(1);
   }, [searchQuery, selectedCategory, checkedCategories, priceRange, selectedColor, selectedSize, sortBy]);
 
-  // Initialize AOS scroll animation library
+  // Initialize AOS scroll animation library (only once, not on every visit to Home)
   useEffect(() => {
-    AOS.init({
-      duration: 800,
-      once: false,
-      easing: 'ease-out-cubic',
-      delay: 50,
-    });
+    if (!aosStarted) {
+      AOS.init({
+        duration: 800,
+        once: true,
+        easing: 'ease-out-cubic',
+        delay: 50,
+      });
+      aosStarted = true;
+    } else {
+      AOS.refreshHard();
+    }
   }, []);
 
   // Refresh AOS scroll positions when filters or active product details view state shifts
@@ -299,6 +312,14 @@ export default function Home() {
     const startIndex = (currentPage - 1) * PRODUCTS_PER_PAGE;
     return filteredProducts.slice(startIndex, startIndex + PRODUCTS_PER_PAGE);
   }, [filteredProducts, currentPage]);
+
+  // Special Offers row: only the first few discounted products (the full list is on /offers)
+  const offerProducts = useMemo(
+    () => products
+      .filter((p) => p.tagType === 'discount' || p.tag_type === 'discount')
+      .slice(0, OFFERS_ON_HOME),
+    [products]
+  );
 
   // Categories Horizontal track list
   const categoryTrack = categoryItems || [];
@@ -699,40 +720,35 @@ export default function Home() {
               </div>
 
               {/* Special Offers Section - Controlled by admin marking products as 'discount' */}
-              {(() => {
-                const offerProducts = products.filter(p => p.tagType === 'discount' || p.tag_type === 'discount');
-                if (offerProducts.length === 0) return null;
-
-                return (
-                  <div className="space-y-6" data-aos="fade-up">
-                    <div className="flex items-center justify-between pb-3.5 border-b border-zinc-200">
-                      <span className="text-xl sm:text-2xl font-black text-zinc-950 flex items-center gap-2 tracking-tight">
-                        <Gift className="h-5 w-5 fill-[#e11d48] text-[#e11d48]" />
-                        Special Offers & Deals
-                      </span>
-                      <button
-                        onClick={() => router.push('/offers')}
-                        className="text-xs font-bold text-[#e11d48] hover:text-[#be123c] transition-colors"
-                      >
-                        View All Offers &rarr;
-                      </button>
-                    </div>
-                    
-                    <div className="flex gap-5 sm:gap-6 overflow-x-auto no-scrollbar pb-3 pt-1.5 px-1">
-                      {offerProducts.map((prod, idx) => (
-                        <div
-                          key={prod.id}
-                          className="w-[220px] sm:w-[260px] flex-shrink-0"
-                          data-aos="fade-up"
-                          data-aos-delay={idx * 50}
-                        >
-                          <ProductCard product={prod} />
-                        </div>
-                      ))}
-                    </div>
+              {offerProducts.length > 0 && (
+                <div className="space-y-6" data-aos="fade-up">
+                  <div className="flex items-center justify-between pb-3.5 border-b border-zinc-200">
+                    <span className="text-xl sm:text-2xl font-black text-zinc-950 flex items-center gap-2 tracking-tight">
+                      <Gift className="h-5 w-5 fill-[#e11d48] text-[#e11d48]" />
+                      Special Offers & Deals
+                    </span>
+                    <button
+                      onClick={() => router.push('/offers')}
+                      className="text-xs font-bold text-[#e11d48] hover:text-[#be123c] transition-colors"
+                    >
+                      View All Offers &rarr;
+                    </button>
                   </div>
-                );
-              })()}
+                  
+                  <div className="flex gap-5 sm:gap-6 overflow-x-auto no-scrollbar pb-3 pt-1.5 px-1">
+                    {offerProducts.map((prod, idx) => (
+                      <div
+                        key={prod.id}
+                        className="w-[220px] sm:w-[260px] flex-shrink-0"
+                        data-aos="fade-up"
+                        data-aos-delay={idx * 50}
+                      >
+                        <ProductCard product={prod} />
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
 
               {/* Promo Banners Section */}
               {marketingBanners && marketingBanners.length > 0 ? (
