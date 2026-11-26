@@ -48,7 +48,9 @@ function SliderInstance({ banners, aspectClass, hiddenClass, onShopClick }) {
       onMouseLeave={() => setIsHovered(false)}
       className={`relative group overflow-hidden bg-zinc-950 ${aspectClass} ${hiddenClass} w-full`}
     >
-      {/* Main Slide Image */}
+      {/* Main Slide Image
+          - loading="lazy": the hidden slider (desktop on phone / mobile on desktop) is not downloaded
+          - fetchPriority="high" on the first slide: the visible first banner still loads first */}
       <div
         onClick={onShopClick}
         className="w-full h-full cursor-pointer relative"
@@ -57,9 +59,10 @@ function SliderInstance({ banners, aspectClass, hiddenClass, onShopClick }) {
           src={banners[currentIndex].src}
           alt={banners[currentIndex].alt}
           fill
+          sizes="100vw"
           className="object-cover w-full h-full transition-all duration-700 ease-in-out transform scale-100"
-          priority={currentIndex === 0}
-          loading={currentIndex === 0 ? 'eager' : 'lazy'}
+          loading="lazy"
+          fetchPriority={currentIndex === 0 ? 'high' : 'auto'}
         />
       </div>
 

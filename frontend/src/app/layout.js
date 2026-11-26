@@ -15,27 +15,76 @@ const playfairDisplay = Playfair_Display({
   style: ["normal", "italic"],
 });
 
+const SITE_URL = 'https://www.vdgfashion.in';
+const SITE_NAME = 'VDG Fashion';
+const SITE_DESCRIPTION =
+  'Shop trendy kids dresses, shorts sets, t-shirts and baby wear at VDG Fashion, Virudhunagar. Premium quality kids fashion at great prices.';
+
 export const metadata = {
-  metadataBase: new URL('http://localhost:3000'),
-  title: "Vdgfashion | Curated Streetwear & Fashion Dashboard Boutique",
-  description: "Express your unique style with premium catalog drops. Explore baby pink comfort hoodies, emerald green oversized tees, blue denim jeans, and minimal leather trainers.",
-  keywords: "fashion, streetwear, vdgfashion, e-commerce dashboard, boutique apparel",
+  metadataBase: new URL(SITE_URL),
+  alternates: { canonical: './' },
+  title: 'VDG Fashion | Kids Clothing & Baby Wear in Virudhunagar',
+  description: SITE_DESCRIPTION,
   openGraph: {
-    title: "Vdgfashion - Express Your Unique Style",
-    description: "Shop premium hoodies, tees, and retro canvas cargo items in our boutique dashboard storefront.",
-    url: "https://vdgfashion.com",
-    siteName: "Vdgfashion",
+    title: 'VDG Fashion - Kids Clothing & Baby Wear',
+    description: SITE_DESCRIPTION,
+    url: SITE_URL,
+    siteName: SITE_NAME,
     images: [
       {
-        url: "/products/tshirt_green.png",
-        width: 800,
-        height: 600,
-        alt: "Vdgfashion Storefront",
+        url: '/logo.png',
+        width: 651,
+        height: 383,
+        alt: 'VDG Fashion logo',
       },
     ],
-    locale: "en_US",
-    type: "website",
+    locale: 'en_IN',
+    type: 'website',
   },
+  twitter: {
+    card: 'summary',
+    title: 'VDG Fashion - Kids Clothing & Baby Wear',
+    description: SITE_DESCRIPTION,
+    images: ['/logo.png'],
+  },
+};
+
+// Structured data (JSON-LD): tells Google who the business is
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE_URL}/#website`,
+      url: SITE_URL,
+      name: SITE_NAME,
+      inLanguage: 'en-IN',
+    },
+    {
+      '@type': 'ClothingStore',
+      '@id': `${SITE_URL}/#store`,
+      name: SITE_NAME,
+      url: SITE_URL,
+      image: `${SITE_URL}/logo.png`,
+      logo: `${SITE_URL}/logo.png`,
+      description: SITE_DESCRIPTION,
+      telephone: '+918300112996',
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress:
+          '61/1, First floor, VDG Fashion Narayana complex, opp. burma hotel, Sivagami Puram',
+        addressLocality: 'Virudhunagar',
+        addressRegion: 'Tamil Nadu',
+        postalCode: '626001',
+        addressCountry: 'IN',
+      },
+      sameAs: [
+        'https://www.facebook.com/fashionvdg/',
+        'https://www.instagram.com/vdgfashion/',
+        'https://www.youtube.com/channel/UCLLKwEMo4FManOeDUO3jaKw',
+      ],
+    },
+  ],
 };
 
 export default function RootLayout({ children }) {
@@ -45,6 +94,10 @@ export default function RootLayout({ children }) {
       className={`${plusJakartaSans.variable} ${playfairDisplay.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-zinc-50 font-sans">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
+        />
         <StoreProvider>
           {children}
           {/* Floating WhatsApp Support Trigger Icon */}

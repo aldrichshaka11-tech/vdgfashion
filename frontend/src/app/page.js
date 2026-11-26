@@ -381,6 +381,8 @@ export default function Home() {
           ) : (
             /* Home Dashboard layout */
             <div className="flex-grow flex flex-col">
+              {/* SEO: single H1 for the home page (hidden visually, read by Google and screen readers) */}
+              <h1 className="sr-only">VDG Fashion - Kids Clothing and Baby Wear Store in Virudhunagar</h1>
               
               {/* Hero Slider Banner with interactive indicators */}
               <div data-aos="fade-up" className="w-full">
@@ -431,7 +433,7 @@ export default function Home() {
                         >
                           <div className="relative w-4/5 h-4/5">
                             {cat.img ? (
-                              <Image src={cat.img} alt={cat.name} fill className="object-contain" />
+                              <Image src={cat.img} alt={cat.name} fill sizes="112px" className="object-contain" />
                             ) : null}
                           </div>
                         </div>
@@ -499,7 +501,7 @@ export default function Home() {
                           >
                             <div className="relative w-full h-full rounded-full overflow-hidden flex items-center justify-center bg-white/50">
                               {cat.image ? (
-                                <Image src={cat.image.startsWith('http') ? cat.image : mediaUrl(cat.image)} alt={cat.name} fill className="object-cover" />
+                                <Image src={cat.image.startsWith('http') ? cat.image : mediaUrl(cat.image)} alt={cat.name} fill sizes="112px" className="object-cover" />
                               ) : (
                                 <span className="text-sm font-bold text-zinc-400">{cat.name.substring(0, 2).toUpperCase()}</span>
                               )}
@@ -566,7 +568,7 @@ export default function Home() {
                           >
                             <div className="relative w-full h-full rounded-xl overflow-hidden flex items-center justify-center bg-white/50">
                               {cat.image ? (
-                                <Image src={cat.image.startsWith('http') ? cat.image : mediaUrl(cat.image)} alt={cat.name} fill className="object-cover" />
+                                <Image src={cat.image.startsWith('http') ? cat.image : mediaUrl(cat.image)} alt={cat.name} fill sizes="112px" className="object-cover" />
                               ) : (
                                 <span className="text-xs font-bold text-zinc-400">{cat.name.substring(0, 2).toUpperCase()}</span>
                               )}
@@ -763,6 +765,7 @@ export default function Home() {
                           <img 
                             src={bannerImgSrc} 
                             alt={banner.title} 
+                            loading="lazy"
                             className={`object-contain max-h-[195px] drop-shadow-md transition-transform duration-305 ${
                               bannerImgSrc.includes('baby_frock.png') ? 'scale-[1.45] hover:scale-[1.55]' : 'hover:scale-105'
                             }`}
@@ -799,6 +802,7 @@ export default function Home() {
                     <img 
                       src="/products/tshirt_green.png" 
                       alt="Summer Outfits Green Tshirt" 
+                      loading="lazy"
                       className="object-contain max-h-[160px] drop-shadow-md hover:scale-105 transition-transform duration-305"
                     />
                   </div>
@@ -820,6 +824,7 @@ export default function Home() {
                     <img 
                       src="/products/baby_frock.png" 
                       alt="Winter Hoodies Pink Hoodie" 
+                      loading="lazy"
                       className="object-contain max-h-[160px] drop-shadow-md transition-transform duration-305 scale-[1.45] hover:scale-[1.55]"
                     />
                   </div>
@@ -844,7 +849,7 @@ export default function Home() {
                   {/* Card 1 */}
                   <div className="flex flex-col items-center text-center group cursor-pointer" onClick={() => { setSelectedCategory('Men'); setCheckedCategories(['Men']); router.push('/categories'); }}>
                     <div className="relative w-full aspect-[4/5] overflow-hidden mb-5 rounded-sm">
-                      <Image src="/now/1.png" alt="Elegant Fashion" fill className="object-cover" />
+                      <Image src="/now/1.png" alt="Elegant Fashion" fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover" />
                       {/* Shining Effect Overlay */}
                       <div className="absolute inset-0 z-10 before:absolute before:inset-0 before:-translate-x-full group-hover:before:animate-[shine_1.2s_ease-in-out] before:bg-gradient-to-r before:from-transparent before:via-white/40 before:to-transparent block pointer-events-none"></div>
                     </div>
@@ -855,7 +860,7 @@ export default function Home() {
                   {/* Card 2 */}
                   <div className="flex flex-col items-center text-center group cursor-pointer" onClick={() => { setSelectedCategory('Toys'); setCheckedCategories(['Toys']); router.push('/categories'); }}>
                     <div className="relative w-full aspect-[4/5] overflow-hidden mb-5 rounded-sm">
-                      <Image src="/now/2.PNG" alt="Lifestyle Collection" fill className="object-cover object-left" />
+                      <Image src="/now/2.png" alt="Lifestyle Collection" fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover object-left" />
                       {/* Shining Effect Overlay */}
                       <div className="absolute inset-0 z-10 before:absolute before:inset-0 before:-translate-x-full group-hover:before:animate-[shine_1.2s_ease-in-out] before:bg-gradient-to-r before:from-transparent before:via-white/40 before:to-transparent block pointer-events-none"></div>
                     </div>
@@ -885,12 +890,12 @@ export default function Home() {
                 
                 {/* Left Blossom Petal Cluster */}
                 <div className="absolute left-3 sm:left-6 md:left-8 lg:left-12 top-1/2 -translate-y-1/2 hidden md:block select-none pointer-events-none">
-                  <img src="/petal.png" alt="Sakura Petals Left" className="h-20 sm:h-24 w-auto object-contain opacity-95" />
+                  <img src="/petal.png" alt="Sakura Petals Left" loading="lazy" className="h-20 sm:h-24 w-auto object-contain opacity-95" />
                 </div>
 
                 {/* Right Blossom Petal Cluster */}
                 <div className="absolute right-3 sm:right-6 md:right-8 lg:right-12 top-1/2 -translate-y-1/2 hidden md:block select-none pointer-events-none">
-                  <img src="/petal.png" alt="Sakura Petals Right" className="h-20 sm:h-24 w-auto object-contain opacity-95 scale-x-[-1]" />
+                  <img src="/petal.png" alt="Sakura Petals Right" loading="lazy" className="h-20 sm:h-24 w-auto object-contain opacity-95 scale-x-[-1]" />
                 </div>
 
                 {/* Features Row */}

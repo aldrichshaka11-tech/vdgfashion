@@ -95,15 +95,16 @@ export default function Footer() {
   return (
     <footer className="relative w-full overflow-hidden mt-12 bg-white border-t border-zinc-200 rounded-t-[32px]">
       
-      {/* 1. Desktop Background (Monitor) */}
+      {/* 1. Desktop Background (Monitor)
+          No "priority": the footer is at the bottom of the page, so it must not be preloaded. */}
       <div className="absolute inset-0 hidden lg:block z-0 select-none pointer-events-none">
         <Image 
           src="/footer/21.png" 
           alt="Footer Background Monitor" 
           fill 
+          sizes="100vw"
           className="object-cover animate-fade-in"
           style={{ objectPosition: 'center center' }}
-          priority
         />
       </div>
 
@@ -113,9 +114,9 @@ export default function Footer() {
           src="/footer/22.png" 
           alt="Footer Background Mobile" 
           fill 
+          sizes="100vw"
           className="object-cover animate-fade-in"
           style={{ objectPosition: 'left 38%' }}
-          priority
         />
       </div>
 
@@ -133,7 +134,7 @@ export default function Footer() {
             {/* Colorful custom vdgfashion logo */}
             {settings?.logoImage ? (
               <div className="flex items-center gap-2.5 lg:gap-3">
-                <img src={settings.logoImage.startsWith('http') ? settings.logoImage : `${API_BASE}${settings.logoImage}`} alt="Store Logo" className="h-16 md:h-20 w-auto object-contain" />
+                <img src={settings.logoImage.startsWith('http') ? settings.logoImage : `${API_BASE}${settings.logoImage}`} alt="Store Logo" loading="lazy" className="h-16 md:h-20 w-auto object-contain" />
               </div>
             ) : (
               <div className="flex items-center gap-2.5 lg:gap-3">
